@@ -63,7 +63,7 @@ Project dikembangkan menggunakan framework Laravel dengan antarmuka berbasis tem
 
 | Teknologi | Keterangan |
 |---|---|
-| PHP | Bahasa pemrograman backend |
+| PHP 8.3 | Bahasa pemrograman backend |
 | Laravel 12 | Framework aplikasi |
 | MySQL | Database |
 | HTML5 | Struktur halaman |
@@ -77,11 +77,13 @@ Project dikembangkan menggunakan framework Laravel dengan antarmuka berbasis tem
 
 Pastikan perangkat telah memiliki:
 
-- PHP 8.3 atau versi yang kompatibel dengan project.
+- PHP 8.3 atau versi yang kompatibel dengan project (minimal PHP 8.2).
 - Composer.
 - MySQL.
-- Node.js dan NPM.
+- Node.js.
+- NPM.
 - Git.
+- Laragon atau lingkungan pengembangan PHP dan MySQL lainnya.
 
 ## 🚀 Instalasi dan Menjalankan Project
 
@@ -107,7 +109,7 @@ composer install
 
 Salin file `.env.example` menjadi `.env`.
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 Copy-Item .env.example .env
@@ -140,19 +142,31 @@ Sesuaikan nama database, username, dan password dengan konfigurasi MySQL pada pe
 php artisan migrate
 ```
 
-### 8. Install Dependency Frontend
+Perintah ini digunakan untuk membuat tabel-tabel yang dibutuhkan aplikasi berdasarkan file migration.
+
+### 8. Membuat Akun Admin
+
+Setelah database berhasil dimigrasikan, buat akun Admin menggunakan perintah:
+
+```bash
+php artisan user:create
+```
+
+Ikuti instruksi pada terminal untuk memasukkan nama, email, dan password Admin.
+
+### 9. Install Dependency Frontend
 
 ```bash
 npm install
 ```
 
-### 9. Build Aset Frontend
+### 10. Build Aset Frontend
 
 ```bash
 npm run build
 ```
 
-### 10. Jalankan Aplikasi
+### 11. Jalankan Aplikasi
 
 ```bash
 php artisan serve
@@ -163,6 +177,15 @@ Buka browser dan akses:
 ```text
 http://127.0.0.1:8000
 ```
+
+## 👤 Pendaftaran Akun Karyawan
+
+Karyawan dapat membuat akun melalui halaman registrasi aplikasi dengan tahapan berikut:
+
+1. Karyawan melakukan pendaftaran melalui halaman registrasi aplikasi.
+2. Setelah pendaftaran berhasil, akun memiliki status menunggu persetujuan (*pending*).
+3. Admin melakukan pemeriksaan dan persetujuan akun melalui menu manajemen persetujuan akun.
+4. Karyawan dapat login setelah akun disetujui oleh Admin.
 
 ## 📁 Struktur Direktori
 
